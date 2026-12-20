@@ -36,9 +36,6 @@ importers:
       '@rollup/plugin-virtual':
         specifier: ^3.0.3
         version: 3.0.3(rollup@4.65.0)
-      '@tanstack/markdown':
-        specifier: ^0.0.14
-        version: 0.0.14
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -558,17 +555,6 @@ packages:
   '@simple-libs/stream-utils@2.0.0':
     resolution: {integrity: sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ==}
     engines: {node: '>=22'}
-
-  '@tanstack/markdown@0.0.14':
-    resolution: {integrity: sha512-NNjOoA7Zbmh3LG6MTxTBX3zM8sGe5bMfH3xxX5oCt1zh75TiCiaQFoQ4FKSNNhVKqpD0zzNd+qNdmA+sXR5XTw==}
-    peerDependencies:
-      octane: '>=0.1.12'
-      react: '>=18'
-    peerDependenciesMeta:
-      octane:
-        optional: true
-      react:
-        optional: true
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -2204,8 +2190,6 @@ snapshots:
       '@simple-libs/stream-utils': 2.0.0
 
   '@simple-libs/stream-utils@2.0.0': {}
-
-  '@tanstack/markdown@0.0.14': {}
 
   '@testing-library/dom@10.4.2':
     dependencies:
