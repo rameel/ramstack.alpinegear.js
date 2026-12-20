@@ -1,8 +1,8 @@
 import path from "node:path";
 import { execSync as exec } from "node:child_process";
-import { globSync as glob } from "glob";
 import {
     existsSync as exists,
+    globSync as glob,
     readFileSync as read_file,
     statSync as stat,
     writeFileSync as write_file
@@ -142,11 +142,17 @@ function generate_report(files, pr, main) {
     process.env.SIZE_REPORT_OUTPUT && write_file(process.env.SIZE_REPORT_OUTPUT, md.trim());
 }
 
+const build_env = {
+    ...process.env,
+    NODE_ENV: "production",
+    SKIP_GIT_TAG_RESOLUTION: "true"
+};
+
 try {
     //
     // PR build
     //
-    exec("pnpm run build", { stdio: "inherit" });
+    exec("pnpm run build", { stdio: "inherit", env: build_env });
 
     const pr_files = glob("dist/**/*.min.js");
 
@@ -156,7 +162,7 @@ try {
     has_local_origin_main() || exec("git fetch origin main", { stdio: "inherit" });
     exec(`git worktree add ${MAIN_WORKTREE} origin/main`, { stdio: "ignore" });
     exec("pnpm i --ignore-scripts", { cwd: MAIN_WORKTREE, stdio: "inherit" });
-    exec("pnpm run build", { cwd: MAIN_WORKTREE, stdio: "inherit" });
+    exec("pnpm run build", { cwd: MAIN_WORKTREE, stdio: "inherit", env: build_env });
 
     const main_files = glob("dist/**/*.min.js", { cwd: MAIN_WORKTREE });
     const files = [...new Set([...pr_files, ...main_files])].sort();
