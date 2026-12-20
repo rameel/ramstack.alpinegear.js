@@ -3,6 +3,8 @@ import gulp_json_transform from "gulp-json-transform";
 import logger from "gulplog";
 import path from "node:path";
 import { ConventionalGitClient } from "@conventional-changelog/git-client";
+import { copyFile as copy_file } from "node:fs/promises";
+import { globSync as glob } from "glob";
 import { gulpPlugin as gulp_plugin } from "gulp-plugin-extras";
 import { loadConfigFile as load_config_file } from "rollup/loadConfigFile";
 import { rimraf } from "rimraf";
@@ -40,6 +42,14 @@ const task_copy_readme = create_task("update -> copy README.md", () => {
         .pipe(gulp.dest("dist"));
 });
 
+const task_copy_license = create_task("update -> copy LICENSE", async () => {
+    const plugins = glob("src/plugins/*/package.json").map(p => path.basename(path.dirname(p)));
+
+    await Promise.all(
+        plugins.map(name => copy_file("LICENSE", path.join("dist", name, "LICENSE")))
+    );
+});
+
 const task_bundle_scripts = create_task("bundle -> compile package scripts", async done => {
     const { options: options_list } = await load_config_file("rollup.config.js", {});
 
@@ -65,7 +75,8 @@ gulp.task("build", done => {
         task_delete,
         task_bundle_scripts,
         task_update_packages,
-        task_copy_readme)(done);
+        task_copy_readme,
+        task_copy_license)(done);
 });
 
 async function obtain_version_from_tag() {
