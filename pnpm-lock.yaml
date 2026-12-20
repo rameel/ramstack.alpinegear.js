@@ -19,8 +19,8 @@ importers:
         specifier: ^1.66.1
         version: 1.66.1
       '@ramstack/hotkey':
-        specifier: ^1.2.1
-        version: 1.2.1
+        specifier: ^2.0.0
+        version: 2.0.0
       '@rollup/plugin-alias':
         specifier: ^6.1.0
         version: 6.1.0(rollup@5.0.4)
@@ -170,8 +170,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@ramstack/hotkey@1.2.1':
-    resolution: {integrity: sha512-Sbe0lY6i3pkPS/guxX0yLDIme0Y3QC/oBrwvEkxbk6iXqQW1gygnOt+ia/kpziPyPS/GeEyIljbXMCi9lgTPIg==}
+  '@ramstack/hotkey@2.0.0':
+    resolution: {integrity: sha512-+b0dUGTY5jX7NZmD9wjBHoJ0jfodQxSjweyUvvU9Zu56HkWgBYYPimRmzMxf+KU+gQTlrOpcM2FU4+zqH6XuGQ==}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     resolution: {integrity: sha512-aLcgK9gIJ3YRvrrtfSBbRa27F5WrpiTaPulnFpsHPxpUHgFlSgnU4854MHwoRGEBhfRJDWCS2WQ7lIjskE9Olw==}
@@ -1801,7 +1801,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@ramstack/hotkey@1.2.1': {}
+  '@ramstack/hotkey@2.0.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     optional: true
