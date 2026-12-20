@@ -419,6 +419,99 @@ describe("RoutePattern", () => {
         expect(route.resolve({})).toBe("/files");
     });
 
+    test("resolve: /{id?:=(10)}", () => {
+        const route = new RoutePattern("/{id?:=(10)}");
+        expect(route.resolve()).toBe("/");
+        expect(route.resolve({})).toBe("/");
+        expect(route.resolve({ id: null })).toBe("/");
+        expect(route.resolve({ id: "" })).toBe("/");
+        expect(route.resolve({ id: "10" })).toBe("/");
+        expect(route.resolve({ id: 10 })).toBe("/");
+        expect(route.resolve({ id: "20" })).toBe("/20");
+        expect(route.resolve({ id: "10", tab: "info" })).toBe("/?tab=info");
+        expect(route.resolve(route.match("/"))).toBe("/");
+    });
+
+    test("resolve: /posts/{id?:int:=(10)}", () => {
+        const route = new RoutePattern("/posts/{id?:int:=(10)}");
+        expect(route.resolve({})).toBe("/posts");
+        expect(route.resolve({ id: 10 })).toBe("/posts");
+        expect(route.resolve({ id: 20 })).toBe("/posts/20");
+        expect(route.resolve({ sort: "asc" })).toBe("/posts?sort=asc");
+        expect(route.resolve(route.match("/posts"))).toBe("/posts");
+    });
+
+    test("resolve: /{path*:=(10)}", () => {
+        const route = new RoutePattern("/{path*:=(10)}");
+        expect(route.resolve({})).toBe("/");
+        expect(route.resolve({ path: ["10"] })).toBe("/");
+        expect(route.resolve({ path: [10] })).toBe("/");
+        expect(route.resolve({ path: "10" })).toBe("/");
+        expect(route.resolve({ path: ["20"] })).toBe("/20");
+        expect(route.resolve({ path: ["10", "20"] })).toBe("/10/20");
+        expect(route.resolve(route.match("/"))).toBe("/");
+    });
+
+    test("resolve: /{path*:=(/controller/action/value)}", () => {
+        const route = new RoutePattern("/{path*:=(/controller/action/value)}");
+        expect(route.resolve({})).toBe("/");
+        expect(route.resolve({ path: ["controller", "action", "value"] })).toBe("/");
+        expect(route.resolve({ path: "controller/action/value" })).toBe("/controller%2Faction%2Fvalue");
+        expect(route.resolve({ path: ["products", "list"] })).toBe("/products/list");
+        expect(route.resolve(route.match("/"))).toBe("/");
+    });
+
+    test("resolve: /{controller?:=(home)}/{action?:=(index)}/{id?}", () => {
+        const route = new RoutePattern("/{controller?:=(home)}/{action?:=(index)}/{id?}");
+        expect(route.resolve({})).toBe("/");
+        expect(route.resolve({ controller: "home", action: "index" })).toBe("/");
+        expect(route.resolve({ controller: "blog" })).toBe("/blog");
+        expect(route.resolve({ controller: "blog", action: "index" })).toBe("/blog");
+        expect(route.resolve({ action: "about" })).toBe("/home/about");
+        expect(route.resolve({ id: 42 })).toBe("/home/index/42");
+        expect(route.resolve({ controller: "home", action: "index", id: 42 })).toBe("/home/index/42");
+        expect(route.resolve({ controller: "blog", action: "post", id: 42 })).toBe("/blog/post/42");
+
+        expect(route.match(route.resolve({ action: "about" }))).toEqual({
+            controller: "home",
+            action: "about",
+            id: undefined
+        });
+        expect(route.match(route.resolve({ id: 42 }))).toEqual({
+            controller: "home",
+            action: "index",
+            id: "42"
+        });
+    });
+
+    test("resolve: /{id:=(10)}", () => {
+        const route = new RoutePattern("/{id:=(10)}");
+        expect(route.resolve({})).toBe("/10");
+        expect(route.resolve({ id: "10" })).toBe("/10");
+        expect(route.resolve({ id: "20" })).toBe("/20");
+    });
+
+    test("resolve: /{a?}/{b}/{c?}", () => {
+        const route = new RoutePattern("/{a?}/{b}/{c?}");
+        expect(route.resolve({})).toBeNull();
+        expect(route.resolve({ b: "2" })).toBe("/2");
+        expect(route.resolve({ a: "1", b: "2" })).toBe("/1/2");
+        expect(route.resolve({ a: "1", b: "2", c: "3" })).toBe("/1/2/3");
+    });
+
+    test("resolve: /files/{path+}", () => {
+        const route = new RoutePattern("/files/{path+}");
+        expect(route.resolve({})).toBeNull();
+        expect(route.resolve({ path: [] })).toBeNull();
+        expect(route.resolve({ path: ["a", "b"] })).toBe("/files/a/b");
+    });
+
+    test("resolve: /page-{id?:=(1)}", () => {
+        const route = new RoutePattern("/page-{id?:=(1)}");
+        expect(route.resolve({})).toBe("/page-1");
+        expect(route.resolve({ id: 2 })).toBe("/page-2");
+    });
+
     test("error: unclosed brace parameter", () => {
         assert.throws(() => new RoutePattern("/{id"), "Invalid pattern: /{id");
         assert.throws(() => new RoutePattern("/{id}/{"), "Invalid pattern: /{");

@@ -119,7 +119,7 @@ export class RoutePattern {
             }
 
             const values = parameter.catch_all
-                ? value.split("/").filter(v => v.length)
+                ? split_catch_all(value)
                 : [value];
 
             for (let i = 0; i < values.length; i++) {
@@ -140,54 +140,72 @@ export class RoutePattern {
         return result;
     }
 
-    resolve(values) {
-        values = new Map(Object.entries(values));
-        const segments = [];
+    resolve(values = {}) {
+        values = new Map(Object.entries(values ?? {}));
+        const resolved = [];
 
         for (let segment of this.#segments) {
             const parts = [];
+            let is_optional_default = segment.parts.length === 1 && segment.parts[0].optional;
 
             for (let part of segment.parts) {
                 if (part.kind === "literal") {
                     parts.push(part.value);
+                    continue;
+                }
+
+                let value = values.get(part.name);
+                values.delete(part.name);
+
+                const missing = is_nullish(value) || value === "";
+                if (missing) {
+                    value = part.default;
+                    if (part.catch_all && value) {
+                        value = split_catch_all(value);
+                    }
+                }
+
+                if (is_nullish(value) || value === "") {
+                    if (part.required) {
+                        return null;
+                    }
+
+                    continue;
+                }
+
+                if (is_optional_default) {
+                    is_optional_default = missing || is_default_value(part, value);
+                }
+
+                if (part.catch_all) {
+                    value = as_array(value).map(v => encodeURIComponent(v)).join("/");
+
+                    if (!value && part.required) {
+                        return null;
+                    }
+
+                    // an empty catch-all value adds nothing,
+                    // so a segment consisting of it alone is omitted
+                    value && parts.push(value);
                 }
                 else {
-                    let value = values.get(part.name);
-                    values.delete(part.name);
-
-                    if (is_nullish(value) || value === "") {
-                        value = this.#parameters.get(part.name)?.default;
-                        if (part.catch_all && value) {
-                            value = value.split("/");
-                        }
-                    }
-
-                    if (is_nullish(value) || value === "") {
-                        if (part.required) {
-                            return null;
-                        }
-
-                        // TODO Check twice
-                        if (part.optional && part.default === value) {
-                            continue;
-                        }
-                    }
-
-                    if (part.catch_all) {
-                        value = as_array(value).map(v => encodeURIComponent(v)).join("/");
-
-                        // an empty catch-all value adds nothing,
-                        // so a segment consisting of it alone is omitted
-                        value && parts.push(value);
-                    }
-                    else {
-                        parts.push(encodeURIComponent(value));
-                    }
+                    parts.push(encodeURIComponent(value));
                 }
             }
 
-            parts.length && segments.push(parts.join(""));
+            if (parts.length) {
+                resolved.push({
+                    value: parts.join(""),
+                    omittable: is_optional_default
+                });
+            }
         }
+
+        while (resolved.length && resolved.at(-1).omittable) {
+            resolved.pop();
+        }
+
+        const segments = resolved.map(s => s.value);
 
         let queries = [...values.entries()].map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&");
         queries && (queries = "?" + queries);
@@ -197,6 +215,24 @@ export class RoutePattern {
             ? "/" + result
             : result;
     }
+}
+
+function split_catch_all(value) {
+    return value.split("/").filter(v => v.length);
+}
+
+function is_default_value(part, value) {
+    if (is_nullish(part.default)) {
+        return false;
+    }
+
+    if (part.catch_all) {
+        const defaults = split_catch_all(part.default);
+        const items = as_array(value).map(String);
+        return items.length === defaults.length && items.every((v, i) => v === defaults[i]);
+    }
+
+    return String(value) === part.default;
 }
 
 function build_regex(pattern, segments, parameters, constraints) {
