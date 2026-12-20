@@ -1,15 +1,11 @@
-﻿root = true
+root = true
 
 [*]
 charset = utf-8
-end_of_line = lf
 indent_style = space
 indent_size = 4
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.min.js]
-insert_final_newline = false
-
-[*.{md,json,html,yml}]
+[*.{html,json,md,yml}]
 indent_size = 2
