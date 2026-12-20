@@ -170,7 +170,7 @@ Promise-based imperative control, and seamless integration with htmx.
 ```
 
 **[@ramstack/alpinegear-destroy](https://www.npmjs.com/package/@ramstack/alpinegear-destroy)** ([README](https://github.com/rameel/ramstack.alpinegear.js/tree/main/src/plugins/destroy))<br>
-Provides `x-destroy` provides directive, which is the opposite of `x-init` and allows you to execute code when an element is removed from the DOM.
+Provides the `x-destroy` directive, which is the opposite of `x-init` and allows you to execute code when an element is removed from the DOM.
 
 ```html
 <template x-if="show">
