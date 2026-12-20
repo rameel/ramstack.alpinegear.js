@@ -17,6 +17,9 @@
     "alpinejs-directive",
     "alpinejs-plugin"
   ],
+  "peerDependencies": {
+    "alpinejs": "^3.15.12"
+  },
   "exports": {
     ".": {
       "import": {

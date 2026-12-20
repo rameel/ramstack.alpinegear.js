@@ -1,7 +1,7 @@
 {
   "name": "@ramstack/alpinegear.js",
   "type": "module",
-  "version": "1.2.4",
+  "version": "1.6.0",
   "description": "@ramstack/alpinegear.js provides additional Alpine.js directives, magic functions, and utilities to enhance developer productivity",
   "author": "Rameel Burhan",
   "license": "MIT",
@@ -14,13 +14,18 @@
     "alpinejs",
     "alpinejs-directive",
     "alpinejs-plugin",
+    "alpinejs-binding",
+    "alpinejs-fragment",
+    "alpinejs-hotkey",
+    "alpinejs-shortcut",
+    "alpinejs-router",
+    "dialog",
+    "modal",
     "template",
     "formatting",
-    "alpinejs-shortcut",
-    "alpinejs-hotkey",
-    "alpinejs-binding",
     "fragment",
-    "alpinejs-fragment"
+    "destroy",
+    "typegrab"
   ],
   "scripts": {
     "build": "cross-env NODE_ENV=production gulp build",
