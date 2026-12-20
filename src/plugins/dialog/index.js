@@ -41,7 +41,7 @@ function plugin({ bind, directive }) {
 
             Object.defineProperty(el, "open", {
                 get() {
-                    return !!el._r_dialog?.panel.open;
+                    return !!el._r_dialog?.panel?.open;
                 }
             });
 
@@ -164,9 +164,12 @@ function plugin({ bind, directive }) {
         }
 
         function dialog_close(value) {
-            value ??= "";
-
             const { owner, panel } = get_dialog_info();
+            if (!panel?.open) {
+                return;
+            }
+
+            value = String(value ?? "");
             const detail = { value };
 
             if (dispatch(owner, "beforeclose", detail, { cancelable: true })) {
