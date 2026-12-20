@@ -8,7 +8,7 @@
 The plugins require Alpine.js 3.15.12 or later.
 
 > [!NOTE]
-> This project is feature-frozen. No new features are planned; only critical bug fixes may be addressed as needed.
+> This project is in maintenance mode. No new features are planned. Bug fixes may be released as needed.
 
 ## Included Plugins
 
