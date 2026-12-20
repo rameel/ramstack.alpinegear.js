@@ -39,8 +39,8 @@ Alpine.start();
 ```
 
 ## Usage
-Define a hotkey combination using the directive by specifying key modifiers (such as `Ctrl`, `Alt`, `Shift`)
-with a `+` sign (e.g., `Ctrl+Alt+Shift+S`).
+Define a hotkey combination using the directive by specifying key modifiers (`Ctrl`, `Alt`, `Shift`, `Meta`)
+and a key joined with `+` (e.g., `ctrl+alt+shift+s`).
 
 Here's a simple example:
 
@@ -51,9 +51,10 @@ Here's a simple example:
 ```
 
 > [!TIP]
-> The hotkey is **case-insensitive**. Standard key names are used.
+> Hotkeys are **case-insensitive**. Letters `A`–`Z`, digits `0`–`9`, standard [code values for keyboard events](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_code_values),
+> and aliases supported by [@ramstack/hotkey](https://github.com/rameel/ramstack.hotkey.js#hotkey-format) (such as `Esc`, `Del`, `Up`, `Cmd`, `Option`) can be used.
 >
-> You can find a list of key names here [Key values for keyboard events](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values)
+> Because HTML attributes and Alpine modifiers use `.`, `,`, `=`, and `/`, use key names (`period`, `comma`, `equal`, `slash`, etc.) instead of punctuation aliases in `x-hotkey`.
 
 ### Event Object
 
@@ -121,11 +122,17 @@ This property contains the string representation of the hotkey.
 
 ### Specific Events Listening
 To change the event that `x-hotkey` listens for, use a directive argument.
-By default, the event is `keydown`, but you can specify `keyup`, `keypress`, or others:
+By default, the event is `keydown`, or you can specify `keyup`:
 
 ```html
 <div x-hotkey:keyup.alt+u="console.log('Search...')"></div>
 ```
+
+### Text Fields
+Hotkeys without `Ctrl`, `Alt`, or `Meta` on character-producing keys (such as `r`, `shift+r`, or `space`)
+do not trigger while typing in an editable field (`input`, `textarea`, `select`, or `contenteditable`),
+unless `x-hotkey` is registered on that field itself. Combinations with `Ctrl`, `Alt`, `Meta`, or keys like `Esc` and `Enter`
+still trigger in text fields.
 
 ### Exclude Elements
 
